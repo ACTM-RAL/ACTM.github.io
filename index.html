@@ -69,6 +69,8 @@
     tbody tr:last-child td { color:#713527; font-weight:800; }
     .best { color:var(--accent-dark); font-weight:800; }
     .video-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .presentation-video { display:block; width:100%; max-width:1000px; margin:0 auto; aspect-ratio:16/9; border:1px solid var(--line); border-radius:16px; background:#111; box-shadow:0 14px 34px rgba(23,33,48,.12); }
+    .presentation-note { max-width:1000px; margin:14px auto 0; color:var(--muted); font-size:.9rem; text-align:center; }
     .video-card { overflow:hidden; border:1px solid var(--line); border-radius:16px; background:#f7f9fb; }
     .video-heading { display:flex; align-items:center; gap:9px; margin:0; padding:13px 15px; color:#30445c; font-size:.92rem; font-weight:800; }
     .video-heading i { color:var(--accent); }
@@ -96,6 +98,7 @@
         <p class="paper-title">Action-Conditioned Transition Modeling for Robot Manipulation</p>
         <p class="subtitle">A lightweight transition module that helps short-window visuomotor policies infer how the current state was reached.</p>
         <div class="buttons">
+          <a class="button secondary" href="#presentation"><i class="fa-solid fa-circle-play"></i> Watch Presentation</a>
           <a class="button" href="RAL_ACTM.pdf"><i class="fa-solid fa-file-pdf"></i> Anonymous Paper</a>
           <a class="button secondary" href="https://anonymous.4open.science/r/ACTM-276" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-code"></i> Anonymous Code</a>
           <span class="button secondary muted" aria-label="Supplementary material will be released after review"><i class="fa-solid fa-box-open"></i> Supplementary after review</span>
@@ -104,6 +107,11 @@
     </div>
   </header>
   <main class="wrap">
+    <section id="presentation">
+      <div class="section-head"><div><p class="section-kicker"><i class="fa-solid fa-circle-play"></i> Overview</p><h2>Paper presentation</h2></div></div>
+      <video class="presentation-video" src="assets/videos/presentation.mp4" controls playsinline preload="metadata" aria-label="ACTM paper presentation"></video>
+      <p class="presentation-note">A concise overview of ACTM, its motivation, and the experimental results.</p>
+    </section>
     <section>
       <div class="section-head"><div><p class="section-kicker"><i class="fa-solid fa-circle-nodes"></i> Method</p><h2>Action-conditioned transition evidence</h2></div></div>
       <figure class="figure"><img src="assets/images/framework.png" alt="Overview of the ACTM visuomotor policy"><figcaption class="caption"><strong>Figure 1.</strong> ACTM encodes the observation preceding a transition, its proprioceptive state, and the realized state increment into a compact transition token. GRDF provides complementary local visual dynamics; both augment the policy condition while retaining the underlying action generator.</figcaption></figure>

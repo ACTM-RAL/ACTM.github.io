@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Anonymous project page for ACTM: Action-Conditioned Transition Modeling for Robot Manipulation.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ACTM | Anonymous Project Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer">
+  <style>
+    :root { --ink:#172130; --muted:#607084; --paper:#fffefa; --bg:#f4f7fb; --line:#dfe7ef; --accent:#f05e45; --accent-dark:#cf4734; --blue:#246a9b; --soft:#fff1ed; --shadow:0 18px 48px rgba(26,47,71,.08); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:linear-gradient(180deg,#f9fbfe 0,#f4f7fb 44%,#fffdfa 100%); font-family:Manrope,Arial,sans-serif; line-height:1.65; }
+    a { color:inherit; }
+    .wrap { width:min(1120px,calc(100% - 32px)); margin:0 auto; }
+    .hero { position:relative; overflow:hidden; padding:30px 0 76px; background:radial-gradient(circle at 87% 12%,#fde1d7 0,rgba(253,225,215,.18) 22%,transparent 42%),radial-gradient(circle at 8% 75%,#dceffc 0,transparent 29%),#f9fbfe; border-bottom:1px solid var(--line); }
+    .hero::after { content:""; position:absolute; width:430px; height:430px; right:-190px; bottom:-285px; border:42px solid rgba(36,106,155,.09); border-radius:50%; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:16px; font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#526174; }
+    .brand { display:flex; align-items:center; gap:9px; }
+    .brand-mark { display:grid; place-items:center; width:30px; height:30px; border-radius:10px; background:var(--accent); color:white; font-size:.85rem; box-shadow:0 5px 14px rgba(240,94,69,.28); }
+    .blind-badge { display:inline-flex; align-items:center; gap:7px; padding:7px 11px; color:#8a422d; background:#fff2ec; border:1px solid #ffd7ca; border-radius:999px; font-size:.72rem; }
+    .hero-copy { position:relative; z-index:1; max-width:none; padding-top:56px; }
+    .eyebrow { display:flex; align-items:center; gap:9px; color:var(--blue); font-size:.78rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    .eyebrow::before { content:""; width:30px; height:2px; background:currentColor; }
+    h1 { margin:13px 0 10px; color:var(--accent); font-size:clamp(3rem,5.6vw,5.4rem); line-height:.94; letter-spacing:-.07em; font-weight:800; }
+    .paper-title { max-width:1100px; margin:0 0 18px; color:#23364c; font-size:clamp(1.2rem,2.35vw,2.15rem); line-height:1.18; letter-spacing:-.035em; font-weight:700; }
+    .subtitle { max-width:740px; margin:0; font-size:clamp(1rem,2vw,1.2rem); color:#4a596c; }
+    .buttons { display:flex; flex-wrap:wrap; gap:12px; margin-top:31px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:46px; padding:0 18px; border-radius:12px; background:var(--ink); color:#fff; text-decoration:none; font-size:.9rem; font-weight:800; box-shadow:0 8px 20px rgba(23,33,48,.14); transition:.2s ease; }
+    .button:hover { transform:translateY(-2px); background:#263b56; }
+    .button.secondary { color:var(--ink); background:#fff; border:1px solid var(--line); box-shadow:none; }
+    .button.muted { color:#7b8796; background:#edf1f5; box-shadow:none; cursor:default; }
+    main { padding:52px 0 12px; }
+    section { margin:0 0 28px; padding:clamp(24px,4vw,48px); background:rgba(255,255,255,.92); border:1px solid rgba(223,231,239,.9); border-radius:24px; box-shadow:var(--shadow); }
+    .section-head { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:27px; }
+    .section-kicker { display:flex; align-items:center; gap:9px; margin:0 0 7px; color:var(--accent-dark); font-size:.74rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+    .section-kicker i { font-size:.9rem; }
+    h2 { margin:0; font-size:clamp(1.55rem,3vw,2.35rem); letter-spacing:-.045em; line-height:1.15; }
+    h3 { margin:0; font-size:1.02rem; line-height:1.35; }
+    .lead, .caption { margin:0; color:#3e4e61; }
+    .lead { max-width:955px; font-size:1.02rem; text-align:justify; }
+    .figure { margin:0; }
+    .figure img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:15px; background:#fff; }
+    .caption { margin-top:13px; font-size:.9rem; }
+    .caption strong { color:var(--ink); }
+    .mini-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:27px; }
+    .mini-card { padding:20px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(135deg,#fbfdff,#f6faff); }
+    .mini-card h3 { display:flex; align-items:center; gap:9px; color:#263c56; }
+    .mini-card i { color:var(--accent); }
+    .mini-card p { margin:9px 0 0; color:var(--muted); font-size:.88rem; }
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:13px; margin-top:29px; }
+    .stat { padding:18px 14px; text-align:center; border:1px solid #ffe0d5; border-radius:16px; background:var(--soft); }
+    .stat b { display:block; color:var(--accent-dark); font-size:clamp(1.35rem,2.5vw,1.9rem); letter-spacing:-.05em; line-height:1.2; }
+    .stat span { display:block; margin-top:5px; color:#755a56; font-size:.75rem; line-height:1.3; }
+    .result-note { margin:-4px 0 23px; color:var(--muted); font-size:.93rem; }
+    .table-block + .table-block { margin-top:29px; }
+    .table-title { display:flex; align-items:center; gap:9px; margin-bottom:10px; color:#30445c; font-size:.96rem; font-weight:800; }
+    .table-title i { color:var(--accent); }
+    .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:14px; }
+    table { width:100%; min-width:680px; border-collapse:collapse; font-size:.82rem; text-align:center; }
+    th { padding:12px 11px; background:#f3f7fb; color:#42566c; font-weight:800; white-space:nowrap; }
+    td { padding:11px; border-top:1px solid #e8edf3; color:#455365; }
+    th:first-child, td:first-child { padding-left:17px; text-align:left; }
+    tbody tr:last-child { background:#fff5f1; }
+    tbody tr:last-child td { color:#713527; font-weight:800; }
+    .best { color:var(--accent-dark); font-weight:800; }
+    .video-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .video-card { overflow:hidden; border:1px solid var(--line); border-radius:16px; background:#f7f9fb; }
+    .video-heading { display:flex; align-items:center; gap:9px; margin:0; padding:13px 15px; color:#30445c; font-size:.92rem; font-weight:800; }
+    .video-heading i { color:var(--accent); }
+    .comparison { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); }
+    .clip { position:relative; background:#111; }
+    video { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
+    .label { position:absolute; top:8px; left:8px; padding:3px 7px; border-radius:999px; background:rgba(18,27,39,.78); color:#fff; font-family:'DM Mono',monospace; font-size:.65rem; }
+    .single-videos { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:18px; }
+    .footer { padding:27px 0 48px; color:#708094; text-align:center; font-size:.82rem; }
+    .footer i { color:var(--accent); }
+    @media (max-width:760px) { .hero { padding-bottom:50px; } .hero-copy { padding-top:49px; } .mini-grid,.stats { grid-template-columns:repeat(2,1fr); } .video-grid,.single-videos { grid-template-columns:1fr; } }
+    @media (max-width:480px) { .wrap { width:min(100% - 22px,1120px); } .topbar { align-items:flex-start; flex-direction:column; } section { border-radius:18px; } .mini-grid,.stats { grid-template-columns:1fr; } .buttons { display:grid; grid-template-columns:1fr; } .button { width:100%; } h1 { font-size:3.35rem; } .paper-title { font-size:1.15rem; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand"><span class="brand-mark"><i class="fa-solid fa-robot"></i></span> ACTM Project Page</div>
+        <span class="blind-badge"><i class="fa-solid fa-user-secret"></i> Anonymous submission</span>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow">Robot manipulation under transition ambiguity</p>
+        <h1>ACTM</h1>
+        <p class="paper-title">Action-Conditioned Transition Modeling for Robot Manipulation</p>
+        <p class="subtitle">A lightweight transition module that helps short-window visuomotor policies infer how the current state was reached.</p>
+        <div class="buttons">
+          <a class="button" href="RAL_ACTM.pdf"><i class="fa-solid fa-file-pdf"></i> Anonymous Paper</a>
+          <a class="button secondary" href="https://anonymous.4open.science/r/ACTM-276" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-code"></i> Anonymous Code</a>
+          <span class="button secondary muted" aria-label="Supplementary material will be released after review"><i class="fa-solid fa-box-open"></i> Supplementary after review</span>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section>
+      <div class="section-head"><div><p class="section-kicker"><i class="fa-solid fa-circle-nodes"></i> Method</p><h2>Action-conditioned transition evidence</h2></div></div>
+      <figure class="figure"><img src="assets/images/framework.png" alt="Overview of the ACTM visuomotor policy"><figcaption class="caption"><strong>Figure 1.</strong> ACTM encodes the observation preceding a transition, its proprioceptive state, and the realized state increment into a compact transition token. GRDF provides complementary local visual dynamics; both augment the policy condition while retaining the underlying action generator.</figcaption></figure>
+      <div class="mini-grid">
+        <article class="mini-card"><h3><i class="fa-solid fa-link"></i> Aligned transition</h3><p>ACTM preserves the correspondence between an executed action and its associated observation transition.</p></article>
+        <article class="mini-card"><h3><i class="fa-solid fa-wand-magic-sparkles"></i> Self-supervised dynamics</h3><p>An auxiliary prediction objective trains each transition representation to retain action-induced state evolution.</p></article>
+        <article class="mini-card"><h3><i class="fa-solid fa-puzzle-piece"></i> Lightweight plug-in</h3><p>The module augments policy conditioning without changing the base observation window or action generator.</p></article>
+      </div>
+    </section>
+    <section>
+      <div class="section-head"><div><p class="section-kicker"><i class="fa-solid fa-lightbulb"></i> Motivation</p><h2>Similar views can imply different next actions</h2></div></div>
+      <figure class="figure"><img src="assets/images/motivation.png" alt="Transition ambiguity in robot manipulation"><figcaption class="caption"><strong>Figure 2.</strong> A short observation window can appear similar at different task stages. The history of executed actions provides evidence for disambiguating the transition and selecting the next behavior.</figcaption></figure>
+    </section>
+    <section>
+      <div class="section-head"><div><p class="section-kicker"><i class="fa-solid fa-scroll"></i> Abstract</p><h2>Modeling how the current state was reached</h2></div></div>
+      <p class="lead">Recent robot manipulation policies employ increasingly expressive action generators, yet often condition on a single observation or a short observation window. Such local context captures appearance and short-term motion, but visually similar point-cloud or robot-state windows can arise from different executed-action histories and require different subsequent actions. We propose Action-Conditioned Transition Modeling (ACTM), a lightweight module that models how the current observation window was reached through past executed actions. At each decision step, ACTM jointly encodes observation latents and temporally aligned action histories. It aggregates the resulting action-observation transitions into a compact transition token that serves as an additional policy condition. Training combines the base imitation-learning loss with a self-supervised latent-dynamics auxiliary objective, which guides the transition representation to capture action-induced state evolution for task-progress inference.</p>
+      <div class="stats">
+        <div class="stat"><b>77.38%</b><span>Meta-World average success</span></div>
+        <div class="stat"><b>+13.56 pp</b><span>Very Hard gain over MP1</span></div>
+        <div class="stat"><b>90.40%</b><span>RoboTwin 2.0 average success</span></div>
+        <div class="stat"><b>86%</b><span>Real-world average success</span></div>
+      </div>
+    </section>
+    <section>
+      <div class="section-head"><div><p class="section-kicker"><i class="fa-solid fa-chart-column"></i> Results</p><h2>Consistent gains across benchmarks</h2></div></div>
+      <p class="result-note">ACTM improves the MP1 baseline while retaining its observation-window length and action generator.</p>
+      <div class="table-block"><div class="table-title"><i class="fa-solid fa-cubes"></i> Meta-World success rate (%) over 34 tasks</div><div class="table-wrap"><table><thead><tr><th>Method</th><th>Very Hard</th><th>Hard</th><th>Medium</th><th>Easy</th><th>Avg.</th></tr></thead><tbody><tr><td>DP</td><td>19.67 ± 4.43</td><td>13.50 ± 1.87</td><td>27.57 ± 5.63</td><td>83.15 ± 6.75</td><td>57.91 ± 5.74</td></tr><tr><td>DP3</td><td>40.33 ± 7.75</td><td>44.00 ± 3.24</td><td>61.29 ± 4.52</td><td>86.50 ± 2.20</td><td>72.24 ± 3.29</td></tr><tr><td>FlowPolicy</td><td>41.33 ± 4.43</td><td>40.17 ± 4.46</td><td>46.57 ± 8.48</td><td>83.52 ± 2.10</td><td>67.09 ± 3.90</td></tr><tr><td>MP1</td><td>53.33 ± 1.22</td><td>51.42 ± 4.78</td><td>61.29 ± 3.51</td><td>87.42 ± 0.88</td><td>74.80 ± 1.91</td></tr><tr><td>ACTM (ours)</td><td>66.89 ± 4.67</td><td>54.83 ± 2.62</td><td>63.76 ± 3.16</td><td>88.23 ± 1.26</td><td>77.38 ± 2.11</td></tr></tbody></table></div></div>
+      <div class="table-block"><div class="table-title"><i class="fa-solid fa-hand"></i> RoboTwin 2.0 success rate (%)</div><div class="table-wrap"><table><thead><tr><th>Method</th><th>Adjust Bottle</th><th>Beat Block Hammer</th><th>Dump Bin Bigbin</th><th>Move Can Pot</th><th>Stack Bowls Two</th><th>Avg.</th></tr></thead><tbody><tr><td>DP</td><td>93.2</td><td>47.4</td><td>50.6</td><td>43.2</td><td>67.4</td><td>60.36</td></tr><tr><td>DP3</td><td>98.6</td><td>80.2</td><td>85.0</td><td>75.0</td><td>86.5</td><td>85.06</td></tr><tr><td>FlowPolicy</td><td>93.6</td><td>56.8</td><td>79.4</td><td>48.2</td><td>69.0</td><td>69.40</td></tr><tr><td>MP1</td><td>96.6</td><td>83.4</td><td>63.8</td><td>83.4</td><td>85.0</td><td>82.44</td></tr><tr><td>ACTM (ours)</td><td>100.0</td><td>87.0</td><td>86.4</td><td>90.8</td><td>87.8</td><td>90.40</td></tr></tbody></table></div></div>
+      <div class="table-block"><div class="table-title"><i class="fa-solid fa-flask"></i> Real-world success rate (%) over 20 trials per task</div><div class="table-wrap"><table><thead><tr><th>Method</th><th>Dispenser</th><th>Bowl</th><th>Hammer</th><th>Pour</th><th>Wipe</th><th>Avg.</th></tr></thead><tbody><tr><td>DP3</td><td>40</td><td>60</td><td>60</td><td>30</td><td>40</td><td>46</td></tr><tr><td>FlowPolicy</td><td>45</td><td>60</td><td>45</td><td>35</td><td>50</td><td>47</td></tr><tr><td>MP1</td><td>55</td><td>80</td><td>80</td><td>70</td><td>70</td><td>71</td></tr><tr><td>ACTM (ours)</td><td>85</td><td>90</td><td>90</td><td>85</td><td>80</td><td>86</td></tr></tbody></table></div></div>
+    </section>
+    <section>
+      <div class="section-head"><div><p class="section-kicker"><i class="fa-solid fa-microscope"></i> Ablation</p><h2>Alignment is essential</h2></div></div>
+      <p class="result-note">Disrupting action-observation correspondence through random pairing substantially impairs the transition representation and downstream policy performance.</p>
+      <div class="table-wrap"><table><thead><tr><th>Method</th><th>VH</th><th>H</th><th>M</th><th>E</th><th>Avg.</th><th>Δ (pp)</th></tr></thead><tbody><tr><td>ACTM (full)</td><td>66.89</td><td>54.83</td><td>63.76</td><td>88.23</td><td>77.38</td><td>0.00</td></tr><tr><td>ACTM w/ random pairing</td><td>32.15</td><td>30.59</td><td>45.36</td><td>65.72</td><td>54.43</td><td>-22.95</td></tr><tr><td>ACTM w/o L<sub>dyn</sub></td><td>62.65</td><td>51.87</td><td>61.51</td><td>87.95</td><td>76.03</td><td>-1.35</td></tr><tr><td>w/o transition modeling</td><td>63.22</td><td>54.50</td><td>61.33</td><td>87.23</td><td>75.93</td><td>-1.45</td></tr><tr><td>ACTM w/o GRDF</td><td>64.78</td><td>54.33</td><td>63.33</td><td>87.45</td><td>76.59</td><td>-0.79</td></tr></tbody></table></div>
+    </section>
+    <section>
+      <div class="section-head"><div><p class="section-kicker"><i class="fa-solid fa-camera"></i> Real-world experiments</p><h2>Five tabletop manipulation tasks</h2></div></div>
+      <figure class="figure"><img src="assets/images/setup.png" alt="Real-world robot setup and task suite"><figcaption class="caption"><strong>Figure 3.</strong> The real-world setup uses an RGB-D camera and a robot arm to evaluate Dispenser-Press, Bowl-on-Plate, Hammer-Hit, Pouring, and Table-Wiping.</figcaption></figure>
+      <div class="video-grid" style="margin-top:25px">
+        <article class="video-card"><h3 class="video-heading"><i class="fa-solid fa-faucet-drip"></i> Dispenser-Press</h3><div class="comparison"><div class="clip"><span class="label">MP1</span><video src="assets/videos/pull_water_button-MP1.mp4" muted loop autoplay playsinline controls></video></div><div class="clip"><span class="label">ACTM</span><video src="assets/videos/pull_water_button_ours.mp4" muted loop autoplay playsinline controls></video></div></div></article>
+        <article class="video-card"><h3 class="video-heading"><i class="fa-solid fa-hammer"></i> Hammer-Hit</h3><div class="comparison"><div class="clip"><span class="label">MP1</span><video src="assets/videos/hammer-MP1.mp4" muted loop autoplay playsinline controls></video></div><div class="clip"><span class="label">ACTM</span><video src="assets/videos/hammer-ours.mp4" muted loop autoplay playsinline controls></video></div></div></article>
+        <article class="video-card"><h3 class="video-heading"><i class="fa-solid fa-glass-water"></i> Pouring</h3><div class="comparison"><div class="clip"><span class="label">MP1</span><video src="assets/videos/pour_water-MP1.mp4" muted loop autoplay playsinline controls></video></div><div class="clip"><span class="label">ACTM</span><video src="assets/videos/pour_water-ours.mp4" muted loop autoplay playsinline controls></video></div></div></article>
+        <article class="video-card"><h3 class="video-heading"><i class="fa-solid fa-broom"></i> Table-Wiping</h3><div class="comparison"><div class="clip"><span class="label">MP1</span><video src="assets/videos/clean-MP1.mp4" muted loop autoplay playsinline controls></video></div><div class="clip"><span class="label">ACTM</span><video src="assets/videos/clean-ours.mp4" muted loop autoplay playsinline controls></video></div></div></article>
+      </div>
+      <div class="single-videos">
+        <article class="video-card"><h3 class="video-heading"><i class="fa-solid fa-bowl-food"></i> Bowl-on-Plate, Position 1</h3><div class="clip"><span class="label">ACTM</span><video src="assets/videos/pick-place-pos1.mp4" muted loop autoplay playsinline controls></video></div></article>
+        <article class="video-card"><h3 class="video-heading"><i class="fa-solid fa-bowl-food"></i> Bowl-on-Plate, Position 2</h3><div class="clip"><span class="label">ACTM</span><video src="assets/videos/pick-place-pos2.mp4" muted loop autoplay playsinline controls></video></div></article>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><i class="fa-solid fa-user-secret"></i> Anonymous project page for double-blind review. Paper, code, and supplementary materials will be released after review.</footer>
+</body>
+</html>
